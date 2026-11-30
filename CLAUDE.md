@@ -53,4 +53,18 @@
      - 沒填時才用 .env 的金鑰（只有使用者自己電腦有）；放上網路時不要附 .env，訪客就必須用自己的金鑰
      - 額度依「金鑰雜湊 + 模型」分開記錄；金鑰無效會顯示中文提示
      - Gemini API 沒有簡單的「用 Google 帳號登入」方式，所以採用貼金鑰
-   - 下一步候選：部署到網路（例如 Streamlit Community Cloud，需要 GitHub 帳號）
+   - 品牌故事：「我不會寫程式，這是 AI 幫我做出來的」（README 與網頁最下方），程式用 Claude Code、文案用 Gemini
+
+## 部署
+- GitHub（公開）：https://github.com/Todd19951210/pailida （帳號 Todd19951210，commit 用 noreply email）
+- git 與 gh 已用 winget 安裝；PowerShell 裡若找不到 git，需重新整理 PATH 或重開 App
+- 推送到 GitHub 屬於公開發布，每次 push 前要先問使用者
+- 主機：Streamlit Community Cloud（主程式 app.py、Python 3.12，不設定 Secrets，訪客自備金鑰）
+- 網址：https://7qmqd7brywub2pcms8cpbl.streamlit.app/ （2026-12-01 上線，使用者已在網路版測試成功；推到 GitHub main 會自動更新網站）
+  - 想改好記的網址：share.streamlit.io → App 的 ⋮ → Settings → General → App URL，改了要同步更新 README
+- 網路版觀察到可再調的地方：蝦皮【寓意與歷史】仍偏短、條列化，沒有講成故事；「對應頂輪」在特色和寓意重複出現
+
+## 之後的方向（使用者已同意的順序）
+1. 部署現有版本 → 2. 半自動發文（下載照片 + 複製文案 + 開 Meta Business Suite 排程、蝦皮批次上架 Excel）
+→ 3. 串接 Meta API 自動發到使用者自己的 IG／粉專 → 4. 開放其他賣家（需 Meta 審查，先不做）
+- 其他差異化點子：批次處理多張照片、記住店家設定、學習賣家過去貼文的風格
