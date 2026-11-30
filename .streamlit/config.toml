@@ -1,0 +1,14 @@
+# 拍立答的外觀設定：溫暖手作感（米色、奶茶色、陶土色）
+[theme]
+base = "light"
+primaryColor = "#A35F3B"            # 陶土色：按鈕、選取狀態
+backgroundColor = "#FBF6EE"         # 米白：頁面底色
+secondaryBackgroundColor = "#F3E8D8" # 奶茶色：輸入框底色
+textColor = "#4A3B2F"               # 深咖啡：文字
+baseRadius = "large"
+
+[client]
+toolbarMode = "minimal"   # 隱藏右上角的 Deploy 按鈕
+
+[browser]
+gatherUsageStats = false  # 不回傳使用統計給 Streamlit

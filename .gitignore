@@ -1,0 +1,15 @@
+# 金鑰（絕對不能上傳）
+.env
+
+# 虛擬環境
+.venv/
+
+# Claude Code 本機設定
+.claude/
+
+# Streamlit 的密鑰檔（如果之後有用到）
+.streamlit/secrets.toml
+
+# Python 暫存
+__pycache__/
+*.pyc
