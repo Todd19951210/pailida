@@ -5,6 +5,9 @@ import streamlit as st
 
 from generator import CATEGORIES, TONES, default_api_key, generate_posts
 
+# 意見回饋表單（Google 表單）網址；留空就不顯示回饋按鈕
+FEEDBACK_URL = "https://forms.gle/XeEDooCSGoNR9pj4A"
+
 st.set_page_config(page_title="拍立答｜小賣家的文案助手", page_icon="📷", layout="wide")
 
 # ---------- 外觀（溫暖手作感） ----------
@@ -171,6 +174,9 @@ with right, st.container(border=True):
         for tab, text in [(tab_ig, posts.ig), (tab_fb, posts.fb), (tab_shopee, posts.shopee)]:
             with tab:
                 st.code(text, language=None, wrap_lines=True)
+        if FEEDBACK_URL:
+            st.markdown("**文案你敢直接用嗎？花 1 分鐘告訴我，我會照著改 🙏**")
+            st.link_button("💬 給拍立答意見回饋", FEEDBACK_URL, width="stretch")
     else:
         st.markdown(
             """
@@ -184,6 +190,12 @@ with right, st.container(border=True):
         )
 
 # ---------- 關於這個作品 ----------
+if FEEDBACK_URL:
+    st.markdown(
+        f'<div class="foot" style="font-size:.95rem;margin-top:2rem">'
+        f'有任何想法或想要的功能？<a href="{FEEDBACK_URL}" target="_blank">歡迎留言給我</a></div>',
+        unsafe_allow_html=True,
+    )
 st.markdown(
     """
 <div class="about">
